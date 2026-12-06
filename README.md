@@ -26,22 +26,26 @@ By isolating ingestion corruption, deduplicating primary keys, filtering incompl
 1.  **Placeholder Outliers Distorted Top-Line Revenue by >2,270%**
     - 35 records contained a system placeholder default of `9,999,999.99`, inflating raw gross revenue by **₹350.0M** (`₹365.96M` raw vs `₹15.41M` clean) and skewing AOV from `₹1,650.61` clean to `₹37,411.61` raw.
     - Comaring **IQR(`Q3 + 1.5*IQR` = ₹3,919)** against **Log Tranformed z-Score (|Z| > 3)** showed that standard IQR over-flags 469 legitimate right-skewed purchases, whereas lof-z-score isolates only the 28 true statistical extremes. Valid high value orders were retained.
+      ![Outlier Detection Methods Comparision](reports/figures/02_outlier_detection_methods_comparison.png)
 
 2.  **Payment Channel Return Friction vs Net Retained Revenue**
     - **Net Banking** leads net retained revenue (**₹2.25M**,`1,528 orders`) with the highest AOV (**₹1,704.89**) and lowest return rate (**13.69%**).
     - **Cash on Delivery** suffers the highest return rate (**16.30%**), losing **₹395,761.48** in returned orders, followed by **Credit Card (15.91%)** and **Wallet (15.43%)**
+      ![Payment Channels Performance and Returns](reports/figures/06_payment_channels_performance_and_returns.png)
 3.  **Spending based on Demography**
     - Core working-age cohort **Mid-Career (`36-50`, ₹4.3M)** and **Senior (`51-65`, ₹3.87M)** generate **53.2%** of total gross revenue across `4,990` orders.
     - Median age imputation (`46`) retained sample size without distorting cohort financial calculations.
+      ![Revenue Distribution based on Age-Group](reports/figures/07_age_group_revenue_distribution.png)
 4.  **Weekly Demand Patterns & Data Capture Gap**
     - Order volume peaks early in the workweek (**Tuesday**) and tapers off gradually till **Saturday**.
     - Orders with Payment Method as `Unknown` show the highest missing email rate(**8.80%**), whereas UPI achieves the cleanest customer email capture (**95.57%**).
-
-![Payment Channels Performance and Returns](reports/figures/06_payment_channels_performance_and_returns.png)
+      ![Email Capture vs Payment Method](reports/figures/09_email_capture_vs_payment_channels.png)
 
 ---
 
 # Data Cleaning & Missing Value Handling Techniques Used
+
+![Payment Methods Cleaned](reports/figures/03_payment_methods_cleaning.png)
 
 Every column was processed based on data type, statistical distribution, and financial impact:
 
@@ -56,6 +60,7 @@ Every column was processed based on data type, statistical distribution, and fin
 | **`Customer_Email`**  | Invalid Strings (`missing-at-symbol.com`), 366 nulls                         | Validated via regex, `Has_Email` column added                                                                                                           | Retain rows with incorrect/no emails                                                                        |
 
 ![Outlier Impact Comaprision](reports/figures/01_order_amount_outlier_impact_comparison.png)
+![Is_Returned cleaned](reports/figures/04_is_returned_cleaning.png)
 
 ---
 
@@ -79,3 +84,41 @@ Every column was processed based on data type, statistical distribution, and fin
 ![Weekly and Monthly Order Comparision](reports/figures/08_weekly_and_monthly_order_comparision.png)
 
 ---
+
+## Folder Structure
+
+```
+└── 📁ecommerce-revenue-integrity-pipeline
+    └── 📁data
+        └── 📁processed
+            └── ecommerce_orders_clean.csv
+        └── 📁raw
+            └── ecommerce_orders_data.csv
+    └── 📁notebooks
+        ├── 01_data_quality_check.ipynb
+        └── 02_revenue_and_returns_eda.ipynb
+    └── 📁reports
+        └── 📁figures
+            ├── 01_order_amount_outlier_impact_comparison.png
+            ├── 02_outlier_detection_methods_comparison.png
+            ├── 03_payment_methods_cleaning.png
+            ├── 04_is_returned_cleaning.png
+            ├── 05_data_cleaning_financial_impact.png
+            ├── 06_payment_channels_performance_and_returns.png
+            ├── 07_age_group_revenue_distribution.png
+            ├── 08_weekly_and_monthly_order_comparision.png
+            └── 09_email_capture_vs_payment_channels.png
+    └── 📁src
+        ├── __init__.py
+        ├── config.py
+        └── pipeline.py
+    └── 📁test
+        └── test_pipeline.py
+    ├── .gitignore
+    ├── .python-version
+    ├── LICENSE
+    ├── pyproject.toml
+    ├── README.md
+    ├── run_pipeline.py
+    └── uv.lock
+```
