@@ -97,7 +97,7 @@ Every column was processed based on data type, statistical distribution, and fin
 **Option A: Using `uv` (Recommended - uses 'uv.lock' for exact reproducibility)**
 
 ```bash
-git clone [https://github.com/dibyajyotisamal/ecommerce-revenue-integrity-pipeline.git](https://github.com/dibyajyotisamal/ecommerce-revenue-integrity-pipeline.git)
+git clone https://github.com/dibyajyotisamal/ecommerce-revenue-integrity-pipeline.git
 cd ecommerce-revenue-integrity-pipeline
 
 # Create .venv and install needed dependancies
@@ -107,7 +107,7 @@ uv sync --locked
 **Option B: Using `pip` & `venv`**
 
 ```bash
-git clone [https://github.com/dibyajyotisamal/ecommerce-revenue-integrity-pipeline.git](https://github.com/dibyajyotisamal/ecommerce-revenue-integrity-pipeline.git)
+git clone https://github.com/dibyajyotisamal/ecommerce-revenue-integrity-pipeline.git
 cd ecommerce-revenue-integrity-pipeline
 
 python -m venv .venv
