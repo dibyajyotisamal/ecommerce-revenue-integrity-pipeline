@@ -64,7 +64,7 @@ Every column was processed based on data type, statistical distribution, and fin
 
 ---
 
-## Strategic Recommendations
+# Strategic Recommendations
 
 1. **Project Financial Report**
 
@@ -85,7 +85,64 @@ Every column was processed based on data type, statistical distribution, and fin
 
 ---
 
-## Folder Structure
+# Quickstart & Execution
+
+### Prerequisites
+
+- **Python 3.11+** (pinned via `.python-version`)
+- **[`uv`](https://docs.astral.sh/uv/)** (recommended) or standard `pip`
+
+### 1. Clone & Set up Environment
+
+**Option A: Using `uv` (Recommended - uses 'uv.lock' for exact reproducibility)**
+
+```bash
+git clone [https://github.com/dibyajyotisamal/ecommerce-revenue-integrity-pipeline.git](https://github.com/dibyajyotisamal/ecommerce-revenue-integrity-pipeline.git)
+cd ecommerce-revenue-integrity-pipeline
+
+# Create .venv and install needed dependancies
+uv sync --locked
+```
+
+**Option B: Using `pip` & `venv`**
+
+```bash
+git clone [https://github.com/dibyajyotisamal/ecommerce-revenue-integrity-pipeline.git](https://github.com/dibyajyotisamal/ecommerce-revenue-integrity-pipeline.git)
+cd ecommerce-revenue-integrity-pipeline
+
+python -m venv .venv
+.venv\Scripts\activate
+
+pip install -e . pytest jupyter
+```
+
+### 2. Run the End-to-End Cleaning Pipeline
+
+```bash
+# With uv
+uv run python run_pipeline.py
+
+#With pip activated .venv
+python run_pipeline.py
+```
+
+### 3. Run Automated Data Quality Tests
+
+```bash
+#With uv
+uv run pytest -v
+
+#With pip activated .venv
+pytest -v
+```
+
+### 4. Explore the Jupyter Notebooks
+
+#### Check the notebooks folder for the Jupyter Notebooks for data quality checks between raw and clean data, as well as a comprehensive analysis of cleaned data.
+
+---
+
+# Folder Structure
 
 ```
 └── 📁ecommerce-revenue-integrity-pipeline
